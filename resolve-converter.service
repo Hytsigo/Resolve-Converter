@@ -1,0 +1,11 @@
+[Unit]
+Description=Resolve Converter — cola de vídeo
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/share/resolve-converter/engine.py
+Restart=on-failure
+RestartSec=4
+UMask=0077
+
+[Install]
+WantedBy=default.target

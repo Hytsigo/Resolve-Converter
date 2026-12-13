@@ -1,0 +1,13 @@
+[Unit]
+Description=Resolve Converter — carpeta de entrada
+Wants=resolve-converter.service
+After=resolve-converter.service
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/share/resolve-converter/engine.py --watch
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target
